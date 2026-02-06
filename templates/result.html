@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container result-box my-5">
+
+    <!-- Prediction Card -->
+    <h2 class="text-center mb-4">🧪 Prediction Result</h2>
+
+    <div class="card p-4 prediction-card shadow-sm">
+
+        <!-- Uploaded Image -->
+        <img src="{{ url_for('static', filename='uploads/' + image) }}"
+             class="img-fluid mb-4 rounded border" alt="Uploaded Plant Image">
+
+        <!-- Crop & Disease Info -->
+        <p><strong>🌱 Crop:</strong> {{ crop }}</p>
+        <p><strong>🦠 Disease:</strong> {{ disease }}</p>
+        <p><strong>📈 Confidence:</strong> {{ "%.2f"|format(confidence) }}%</p>
+
+        <!-- Treatment & Prevention -->
+        {% if solution %}
+            <hr>
+            <h5>🩺 Treatment</h5>
+            <ul>
+                {% for step in solution.treatment_list() %}
+                    <li>{{ step }}</li>
+                {% endfor %}
+            </ul>
+
+            <h5>🛡 Prevention</h5>
+            <ul>
+                {% for step in solution.prevention_list() %}
+                    <li>{{ step }}</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="text-muted">No treatment or prevention data available.</p>
+        {% endif %}
+
+        <!-- RAG AI Explanation -->
+        {% if rag_response %}
+            <hr>
+            <h5 class="mt-4">🤖 AI Explanation & Recommendations</h5>
+            <div class="alert alert-success">
+                {{ rag_response }}
+            </div>
+        {% endif %}
+
+        <!-- Back Button -->
+        <a href="{{ url_for('predict') }}" class="btn btn-success mt-4">Predict Another</a>
+    </div>
+
+</div>
+
+{% endblock %}

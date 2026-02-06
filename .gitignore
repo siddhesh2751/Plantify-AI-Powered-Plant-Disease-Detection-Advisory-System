@@ -1,0 +1,40 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environment
+.venv/
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+*.egg-info/
+.installed.cfg
+lib/
+lib64/
+parts/
+sdist/
+var/
+
+# Flask instance folder (if used for configuration/logs not in repo)
+instance/
+
+# Test and coverage artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+.nox/
+
+# Editor/IDE specific files
+.idea/  # For PyCharm/IntelliJ
+.vscode/ # For VS Code (consider only ignoring user-specific settings here)
+*.swp   # For Vim
+
+# Sensitive files (replace with your actual sensitive filenames)
+.env
+.flaskenv
+config.pyc
+secrets.toml

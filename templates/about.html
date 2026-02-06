@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-5">
+    <h2 class="mb-4">🌿 About Plantify</h2>
+
+    <p>
+        <strong>Plantify</strong> is an AI-powered plant disease detection system
+        designed to help farmers, researchers, and students identify crop diseases
+        using leaf images.
+    </p>
+
+    <h4 class="mt-4">📊 Dataset Used</h4>
+    <p>
+        This system is trained using the
+        <a href="https://www.kaggle.com/datasets/vipoooool/new-plant-diseases-dataset" target="_blank">
+            New Plant Diseases Dataset
+        </a>
+        from Kaggle.
+    </p>
+
+    <ul>
+        <li>🌱 38 different plant disease classes</li>
+        <li>📷 Over 87,000 RGB leaf images</li>
+        <li>🧠 Used for CNN-based image classification</li>
+    </ul>
+
+    <h4 class="mt-4">⚙ Technology Stack</h4>
+    <ul>
+        <li>TensorFlow & Keras (CNN)</li>
+        <li>Flask (Backend)</li>
+        <li>Bootstrap 5 (Frontend)</li>
+        <li>SQLite + SQLAlchemy</li>
+        <li>RAG with Local LLM (Ollama)</li>
+    </ul>
+
+    <h4 class="mt-4">🎯 Goal</h4>
+    <p>
+        To promote smart agriculture by providing fast, accurate, and
+        farmer-friendly disease diagnosis and treatment recommendations.
+    </p>
+</div>
+
+{% endblock %}

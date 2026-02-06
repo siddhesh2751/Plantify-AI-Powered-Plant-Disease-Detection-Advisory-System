@@ -1,0 +1,108 @@
+body {
+    background-color: #f4fdf7;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.footer {
+    background: #2ecc71;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 50px;
+}
+
+.auth-box, .predict-box, .result-box {
+    max-width: 420px;
+    margin: 80px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+h2 {
+    color: #2c3e50;
+    font-weight: 700;
+}
+
+table {
+    background: white;
+}
+
+.card img {
+    max-height: 250px;
+    object-fit: contain;
+}
+
+/* Steps Section */
+.steps-box {
+    background: #f8fff4;
+    border-left: 5px solid #2e7d32;
+    padding: 20px 25px;
+    margin-bottom: 30px;
+    border-radius: 8px;
+}
+
+.steps-box h4 {
+    margin-bottom: 12px;
+    color: #2e7d32;
+    font-weight: 600;
+}
+
+.steps-box ol {
+    padding-left: 20px;
+    margin: 0;
+}
+
+.steps-box li {
+    margin-bottom: 8px;
+    font-size: 15px;
+}
+
+/* Prediction Card Styling */
+.prediction-card {
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    border-radius: 10px;
+}
+
+/* ---------------- HOW IT WORKS SECTION ---------------- */
+
+.how-it-works {
+    margin-top: 40px;
+}
+
+.step-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 20px;
+    height: 100%;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.step-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+}
+
+.step-card h5 {
+    color: #2e7d32;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.step-card p {
+    font-size: 0.95rem;
+    color: #555;
+}
+
+/* ---------------- PREDICT BOX ---------------- */
+
+.predict-box {
+    max-width: 500px;
+    margin: auto;
+    padding: 30px;
+    background: #f9fdf9;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}

@@ -1,0 +1,182 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+    .hero {
+        background: linear-gradient(135deg, #2ecc71, #27ae60);
+        color: white;
+        padding: 90px 20px;
+        border-radius: 0 0 25px 25px;
+    }
+
+    .hero h1 {
+        font-weight: 800;
+    }
+
+    .hero p {
+        font-size: 1.2rem;
+    }
+
+    .feature-card {
+        background: white;
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        transition: transform 0.3s ease;
+        height: 100%;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-8px);
+    }
+
+    .section-title {
+        font-weight: 700;
+        color: #2c3e50;
+    }
+
+    .stats {
+        background: #f4fdf7;
+        border-radius: 15px;
+        padding: 40px;
+    }
+
+    .stats h2 {
+        color: #27ae60;
+        font-weight: 800;
+    }
+
+    .cta {
+        background: #27ae60;
+        color: white;
+        padding: 60px 20px;
+        border-radius: 20px;
+    }
+</style>
+
+<!-- ================= HERO ================= -->
+<section class="hero text-center">
+    <h1 class="display-5">🌿 AI-Powered Plant Disease Detection</h1>
+    <p class="mt-3">
+        Detect plant diseases instantly using Deep Learning and Computer Vision
+    </p>
+
+    {% if current_user.is_authenticated %}
+        <a href="/predict" class="btn btn-light btn-lg mt-4 fw-bold">Predict Now</a>
+    {% else %}
+        <a href="/register" class="btn btn-light btn-lg mt-4 fw-bold">Get Started</a>
+    {% endif %}
+</section>
+
+<!-- ================= FEATURES ================= -->
+<div class="container mt-5">
+
+    <h2 class="text-center section-title mb-4">Why Use This System?</h2>
+
+    <div class="row g-4 text-center">
+        <div class="col-md-4">
+            <div class="feature-card">
+                <h4>🌱 Smart Agriculture</h4>
+                <p>
+                    Uses Artificial Intelligence to help farmers detect plant
+                    diseases at an early stage and reduce crop loss.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="feature-card">
+                <h4>⚡ Fast & Accurate</h4>
+                <p>
+                    CNN model trained on <strong>87,000+ leaf images</strong>
+                    covering <strong>38 disease classes</strong>.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="feature-card">
+                <h4>🌍 User Friendly</h4>
+                <p>
+                    Simple interface — upload a leaf image and
+                    get results within seconds.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= HOW IT WORKS ================= -->
+    <hr class="my-5">
+
+    <h2 class="text-center section-title mb-4">🧠 How It Works</h2>
+
+    <div class="row text-center">
+        <div class="col-md-3">
+            <h5>1️⃣ Upload Image</h5>
+            <p>Upload a clear image of the plant leaf</p>
+        </div>
+        <div class="col-md-3">
+            <h5>2️⃣ Preprocessing</h5>
+            <p>Image is resized and normalized</p>
+        </div>
+        <div class="col-md-3">
+            <h5>3️⃣ CNN Prediction</h5>
+            <p>TensorFlow CNN model predicts disease</p>
+        </div>
+        <div class="col-md-3">
+            <h5>4️⃣ Result Display</h5>
+            <p>Disease name and confidence score shown</p>
+        </div>
+    </div>
+
+    <!-- ================= STATS ================= -->
+    <hr class="my-5">
+
+    <div class="stats text-center">
+        <div class="row">
+            <div class="col-md-4">
+                <h2>87K+</h2>
+                <p>Training Images</p>
+            </div>
+            <div class="col-md-4">
+                <h2>38</h2>
+                <p>Disease Classes</p>
+            </div>
+            <div class="col-md-4">
+                <h2>95%+</h2>
+                <p>Model Accuracy</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= USE CASES ================= -->
+    <hr class="my-5">
+
+    <h2 class="text-center section-title mb-4">🌾 Who Can Use This?</h2>
+
+    <div class="row text-center">
+        <div class="col-md-3">👨‍🌾 Farmers</div>
+        <div class="col-md-3">🎓 Students</div>
+        <div class="col-md-3">🔬 Researchers</div>
+        <div class="col-md-3">🏢 Agri-Tech Companies</div>
+    </div>
+
+    <!-- ================= CTA ================= -->
+    <div class="cta text-center mt-5">
+        <h2 class="fw-bold">Ready to Detect Plant Diseases?</h2>
+        <p class="mt-2">Upload a leaf image and let AI analyze it for you</p>
+
+        {% if current_user.is_authenticated %}
+            <a href="/predict" class="btn btn-light btn-lg mt-3 fw-bold">
+                🌿 Predict Disease
+            </a>
+        {% else %}
+            <a href="/login" class="btn btn-light btn-lg mt-3 fw-bold">
+                🔐 Login to Continue
+            </a>
+        {% endif %}
+    </div>
+
+</div>
+
+{% endblock %}

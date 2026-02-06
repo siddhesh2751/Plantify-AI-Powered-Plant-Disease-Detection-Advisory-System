@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- 🔰 Steps Section -->
+<div class="container how-it-works">
+    <h2 class="text-center mb-4">🧠 How It Works</h2>
+
+    <div class="row text-center">
+        <div class="col-md-3">
+            <div class="step-card">
+                <h5>📷 Step 1</h5>
+                <p>Capture a clear image of the plant leaf</p>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="step-card">
+                <h5>💡 Step 2</h5>
+                <p>Ensure good lighting and sharp focus</p>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="step-card">
+                <h5>⬆ Step 3</h5>
+                <p>Upload the image using the form below</p>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="step-card">
+                <h5>🧪 Step 4</h5>
+                <p>Click Predict and view disease details</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Upload Section -->
+<div class="container predict-box mt-5">
+    <h2 class="text-center mb-4">🌿 Upload Leaf Image</h2>
+
+    <form method="post" enctype="multipart/form-data">
+        <input class="form-control mb-3" type="file" name="image" required>
+        <button class="btn btn-success w-100">
+            Predict Disease
+        </button>
+    </form>
+</div>
+
+{% endblock %}

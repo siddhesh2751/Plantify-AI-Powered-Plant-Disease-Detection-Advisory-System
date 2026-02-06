@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4">📊 Prediction Dashboard</h2>
+
+    {% if predictions %}
+    <table class="table table-bordered table-hover">
+        <thead class="table-success">
+            <tr>
+                <th>Image</th>
+                <th>Crop</th>
+                <th>Disease</th>
+                <th>Confidence</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for p in predictions %}
+            <tr>
+                <td>{{ p.image }}</td>
+                <td>{{ p.crop }}</td>
+                <td>{{ p.disease }}</td>
+                <td>{{ "%.2f"|format(p.confidence * 100) }}%</td>
+                <td>{{ p.date.strftime('%d-%m-%Y %H:%M') }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p>No predictions yet.</p>
+    {% endif %}
+</div>
+{% endblock %}
